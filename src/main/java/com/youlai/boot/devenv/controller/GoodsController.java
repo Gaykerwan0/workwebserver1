@@ -189,6 +189,25 @@ public class GoodsController {
         return result;
     }
 
+    // 模糊查询商品
+    @Operation(summary = "根据商品名称进行模糊查询商品")
+    @GetMapping("/search")
+    public Map<String, Object> searchGoodsByName(@RequestParam String name) {
+        Map<String, Object> result = new HashMap<>();
+        try {
+            QueryWrapper<Goods> queryWrapper = new QueryWrapper<>();
+            queryWrapper.like("name", name);
+            List<Goods> goodsList = goodsMapper.selectList(queryWrapper);
+            result.put("success", true);
+            result.put("data", goodsList);
+            result.put("total", goodsList.size());
+        } catch (Exception e) {
+            result.put("success", false);
+            result.put("msg", "模糊查询商品时发生错误: " + e.getMessage());
+        }
+        return result;
+    }
+
     // 更新商品
     @PutMapping("/{id}")
     public Map<String, Object> updateGoods(@PathVariable String id, @RequestBody Goods goods) {
