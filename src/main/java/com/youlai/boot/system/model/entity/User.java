@@ -4,6 +4,10 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import com.youlai.boot.common.base.BaseEntity;
 import lombok.Getter;
 import lombok.Setter;
+import org.apache.poi.hpsf.Decimal;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 /**
  * 用户实体
@@ -77,4 +81,19 @@ public class User extends BaseEntity {
      * 微信 OpenID
      */
     private String openid;
+
+    /**
+     * 账号余额
+     */
+    private BigDecimal remainingSum;
+
+    /**
+     * 最近消费时间
+     */
+    private LocalDateTime latestConsumeTime;
+
+    /**
+     * 最近消费金额
+     */
+    private BigDecimal latestConsumeCost;
 }
