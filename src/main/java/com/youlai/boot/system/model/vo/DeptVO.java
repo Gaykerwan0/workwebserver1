@@ -30,14 +30,7 @@ public class DeptVO {
     @Schema(description = "状态(1:启用；0:禁用)")
     private Integer status;
 
-    @Schema(description = "站点地址信息")
-    private String address;
 
-    @Schema(description = "站点类型信息(水厂、水站、水点)")
-    private String type;
-
-    @Schema(description = "销售提成比")
-    private BigDecimal commissionRate;
 
     @Schema(description = "子部门")
     private List<DeptVO> children;
