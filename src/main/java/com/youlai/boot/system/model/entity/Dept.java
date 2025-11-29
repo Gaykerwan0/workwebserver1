@@ -5,6 +5,8 @@ import com.youlai.boot.common.base.BaseEntity;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 /**
  * 部门实体对象
  *
@@ -60,5 +62,20 @@ public class Dept extends BaseEntity {
      * 是否删除(0-否 1-是)
      */
     private Integer isDeleted;
+
+    /**
+     * 站点地址信息
+     */
+    private String address;
+
+    /**
+     * 站点类型信息（关联字典管理，区分水厂、水站、水点）
+     */
+    private String type;
+
+    /**
+     * 销售提成比
+     */
+    private BigDecimal commissionRate;
 
 }
