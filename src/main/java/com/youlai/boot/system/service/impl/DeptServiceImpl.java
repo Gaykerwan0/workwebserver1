@@ -20,6 +20,7 @@ import com.youlai.boot.system.service.DeptService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
@@ -149,6 +150,11 @@ public class DeptServiceImpl extends ServiceImpl<DeptMapper, Dept> implements De
         String treePath = generateDeptTreePath(formData.getParentId());
         entity.setTreePath(treePath);
 
+        // 设置站点相关信息
+        entity.setAddress(formData.getAddress());
+        entity.setType(formData.getType());
+        entity.setCommissionRate(formData.getCommissionRate());
+
         entity.setCreateBy(SecurityUtils.getUserId());
         // 保存部门并返回部门ID
         boolean result = this.save(entity);
@@ -168,6 +174,16 @@ public class DeptServiceImpl extends ServiceImpl<DeptMapper, Dept> implements De
     public DeptForm getDeptForm(Long deptId) {
         Dept entity = this.getById(deptId);
         return deptConverter.toForm(entity);
+    }
+
+    @Override
+    public List<DeptVO> getDeptListByType(String type) {
+        return null;
+    }
+
+    @Override
+    public boolean batchUpdateCommissionRate(List<Long> deptIds, BigDecimal commissionRate) {
+        return false;
     }
 
 
@@ -196,6 +212,11 @@ public class DeptServiceImpl extends ServiceImpl<DeptMapper, Dept> implements De
         // 生成部门路径(tree_path)，格式：父节点tree_path + , + 父节点ID，用于删除部门时级联删除子部门
         String treePath = generateDeptTreePath(formData.getParentId());
         entity.setTreePath(treePath);
+
+        // 设置站点相关信息
+        entity.setAddress(formData.getAddress());
+        entity.setType(formData.getType());
+        entity.setCommissionRate(formData.getCommissionRate());
 
         // 保存部门并返回部门ID
         boolean result = this.updateById(entity);

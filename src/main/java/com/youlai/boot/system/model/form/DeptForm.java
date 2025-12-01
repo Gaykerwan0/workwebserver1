@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.validator.constraints.Range;
 
+import java.math.BigDecimal;
+
 @Schema(description = "部门表单对象")
 @Getter
 @Setter
@@ -30,5 +32,14 @@ public class DeptForm {
 
     @Schema(description="排序(数字越小排名越靠前)", example = "1")
     private Integer sort;
+
+    @Schema(description="站点地址信息", example = "北京市朝阳区某某街道1001号")
+    private String address;
+
+    @Schema(description="站点类型信息(水厂、水站、水点)", example = "水厂")
+    private String type;
+
+    @Schema(description="销售提成比(百分比形式)", example = "5.0")
+    private BigDecimal commissionRate;
 
 }
