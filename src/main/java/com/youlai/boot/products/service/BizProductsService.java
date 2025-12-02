@@ -53,6 +53,6 @@ public interface BizProductsService extends IService<BizProducts> {
      * @param ids 商品供应ID，多个以英文逗号(,)分割
      * @return 是否删除成功
      */
-    boolean deleteBizProductss(String ids);
+    boolean deleteBizProducts(String ids);
 
 }

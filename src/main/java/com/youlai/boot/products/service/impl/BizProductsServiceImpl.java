@@ -91,7 +91,7 @@ public class BizProductsServiceImpl extends ServiceImpl<BizProductsMapper, BizPr
      * @return 是否删除成功
      */
     @Override
-    public boolean deleteBizProductss(String ids) {
+    public boolean deleteBizProducts(String ids) {
         Assert.isTrue(StrUtil.isNotBlank(ids), "删除的商品供应数据为空");
         // 逻辑删除
         List<Long> idList = Arrays.stream(ids.split(","))

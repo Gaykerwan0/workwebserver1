@@ -84,7 +84,9 @@ public class DeptController {
     @Operation(summary = "删除部门")
     @DeleteMapping("/{ids}")
     @PreAuthorize("@ss.hasPerm('sys:dept:delete')")
-    public Result<?> deleteDepartments(
+    @Log(value = "删除部门", module = LogModuleEnum.DEPT)
+    @RepeatSubmit
+    public Result<?> deleteDept(
             @Parameter(description ="部门ID，多个以英文逗号(,)分割") @PathVariable("ids") String ids
     ) {
         boolean result = deptService.deleteByIds(ids);

@@ -75,10 +75,10 @@ public class BizProductsController  {
     @Operation(summary = "删除商品供应")
     @DeleteMapping("/{ids}")
     @PreAuthorize("@ss.hasPerm('products:biz-products:delete')")
-    public Result<Void> deleteBizProductss(
+    public Result<Void> deleteBizProducts(
         @Parameter(description = "商品供应ID，多个以英文逗号(,)分割") @PathVariable String ids
     ) {
-        boolean result = bizProductsService.deleteBizProductss(ids);
+        boolean result = bizProductsService.deleteBizProducts(ids);
         return Result.judge(result);
     }
 }

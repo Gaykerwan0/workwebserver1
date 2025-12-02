@@ -257,8 +257,8 @@ public class DeptServiceImpl extends ServiceImpl<DeptMapper, Dept> implements De
     public boolean deleteByIds(String ids) {
         // 删除部门及子部门
         if (StrUtil.isNotBlank(ids)) {
-            String[] menuIds = ids.split(",");
-            for (String deptId : menuIds) {
+            String[] deptIds = ids.split(",");
+            for (String deptId : deptIds) {
                 this.update(new LambdaUpdateWrapper<Dept>()
                         .eq(Dept::getId, deptId)
                         .or()

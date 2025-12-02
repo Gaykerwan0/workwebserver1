@@ -6,6 +6,7 @@ import com.youlai.boot.common.model.Option;
 import com.youlai.boot.system.model.form.DeptForm;
 import com.youlai.boot.system.model.query.DeptQuery;
 import com.youlai.boot.system.model.vo.DeptVO;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -54,6 +55,7 @@ public interface DeptService extends IService<Dept> {
      * @param ids 部门ID，多个以英文逗号,拼接字符串
      * @return 是否成功
      */
+    @Transactional
     boolean deleteByIds(String ids);
 
     /**
@@ -63,7 +65,7 @@ public interface DeptService extends IService<Dept> {
      * @return 部门详情
      */
     DeptForm getDeptForm(Long deptId);
-    
+
     /**
      * 根据站点类型查询部门列表
      *
@@ -80,5 +82,7 @@ public interface DeptService extends IService<Dept> {
      * @return 是否成功
      */
     boolean batchUpdateCommissionRate(List<Long> deptIds, BigDecimal commissionRate);
+// 示例：Service 层的事务管理
+
 
 }
